@@ -38,7 +38,7 @@ if [ -z "$CALLER" ]; then
 fi
 
 # Query RECIP
-RECIP=$(mysql -u"$DBUSER" -p"$DBPASS" -h "$DBHOST" -Nse "SELECT dst FROM cdr WHERE linkedid = '$UNIQUEID' AND dcontext = 'from-internal' AND lastapp = 'dial' LIMIT 1;" "$DBNAME")
+RECIP=$(mysql -u"$DBUSER" -p"$DBPASS" -h "$DBHOST" -Nse "SELECT dst FROM cdr WHERE linkedid = '$UNIQUEID' AND dcontext = 'from-internal' AND lastapp = 'dial' ORDER BY sequence DESC LIMIT 1;" "$DBNAME")
 if [ -z "$RECIP" ]; then
   RECIP="NO_RECIP"
 fi
